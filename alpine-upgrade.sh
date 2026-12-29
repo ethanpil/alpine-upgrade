@@ -173,8 +173,11 @@ See https://wiki.alpinelinux.org/wiki/Upgrading_Alpine_Linux_to_a_new_release_br
 # directories appear on the mirrors weeks before the release.
 find_latest() {
     _arch=$(apk --print-arch)
-    LATEST_FULL=$(wget -qO- "$RELEASES_URL/$_arch/latest-releases.yaml" |
-        awk '$1 == "version:" { print $2; exit }') || LATEST_FULL=
+    # Don't pipe wget into awk. awk stops early, and in sessions that ignore
+    # SIGPIPE, wget then prints "write error: Broken pipe".
+    wget -qO "$WORK/releases" "$RELEASES_URL/$_arch/latest-releases.yaml" ||
+        die "could not download the Alpine release list for $_arch."
+    LATEST_FULL=$(awk '$1 == "version:" { print $2; exit }' "$WORK/releases")
     echo "$LATEST_FULL" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' ||
         die "could not determine the latest Alpine release for $_arch."
     LATEST_BRANCH=v${LATEST_FULL%.*}

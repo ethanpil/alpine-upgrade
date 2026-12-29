@@ -134,6 +134,7 @@ These upgrades ran in x86_64 virtual machines, and each system booted afterward:
 | 3.16.9 | 3.25.1 | BIOS | syslinux |
 | 3.19.9 | 3.25.1 | UEFI | GRUB |
 | 3.22.8 | 3.25.1 | UEFI | GRUB |
+| 3.23.8 | 3.25.1 | BIOS | syslinux |
 | 3.24.4 | 3.25.1 | BIOS and UEFI | syslinux and GRUB |
 
 The script hasn't been tested on physical hardware or other architectures.

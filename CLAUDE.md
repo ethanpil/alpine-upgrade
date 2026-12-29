@@ -7,6 +7,7 @@ One POSIX `sh` script, `alpine-upgrade.sh`, run with `wget | sh`. It must work w
 - **Everything runs from `main()` on the last line.** A partial download can't run half a script, and replacing BusyBox mid-upgrade can't affect a script that's still being read.
 - **Stdin is `/dev/null`, and prompts read `/dev/tty`.** With `wget | sh`, stdin is the script.
 - **The latest release comes from `latest-releases.yaml`.** Branch directories appear on mirrors before the release: `v3.25/` is dated 2026-11-09, but 3.25.0 shipped on 2026-12-03.
+- **`wget` saves to a file instead of a pipe.** Some sessions ignore `SIGPIPE`. There, `wget` prints `write error: Broken pipe` when the reader stops early. To reproduce it, run `trap '' PIPE` first.
 - **The simulation uses `--no-self-upgrade`.** Without it, `apk` warns that the simulation is unreliable when `apk-tools` has an update.
 - **Left-behind packages come from `apk policy` plus the simulation.** `apk list --orphaned` listed every installed package, and `apk version` missed packages that the new release dropped.
 - **Lost services are a separate warning.** `apk` can keep a dropped package, such as `postgresql16`, but remove its `-openrc` subpackage. The service then disappears without an error.
